@@ -198,11 +198,11 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0(supports-color@10.2.2)
       '@astrojs/markdown-satteri':
-        specifier: ^0.4.10
-        version: 0.4.10
+        specifier: ^0.5.1
+        version: 0.5.1
       '@astrojs/mdx':
         specifier: ^8.2.1
-        version: 8.2.1(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@astrojs/markdown-satteri@0.4.10)(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.2.1(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@astrojs/markdown-satteri@0.5.1)(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@astrojs/rss':
         specifier: ^4.0.20
         version: 4.0.20
@@ -252,11 +252,11 @@ importers:
         specifier: ^3.1.8
         version: 3.1.8
       '@mermanjs/node':
-        specifier: 0.11.0
-        version: 0.11.0
+        specifier: 0.13.1
+        version: 0.13.1
       '@mermanjs/web':
-        specifier: 0.11.0
-        version: 0.11.0
+        specifier: 0.13.1
+        version: 0.13.1
       '@napi-rs/wasm-runtime':
         specifier: ^1.3.1
         version: 1.3.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
@@ -337,7 +337,7 @@ importers:
         version: 7.1.0
       rehype-code-group:
         specifier: ^2.0.1
-        version: 2.0.1(satteri@0.11.7)
+        version: 2.0.1(satteri@0.12.0)
       rehype-components:
         specifier: ^0.3.0
         version: 0.3.0
@@ -363,8 +363,8 @@ importers:
         specifier: ^2.19.0
         version: 2.19.0
       satteri:
-        specifier: ^0.11.7
-        version: 0.11.7
+        specifier: ^0.12.0
+        version: 0.12.0
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -1254,6 +1254,11 @@ packages:
     cpu: [arm64]
     os: [android]
 
+  '@bruits/satteri-android-arm64@0.12.0':
+    resolution: {integrity: sha512-SqzjjzRyEwvTdlpCG7ZysdMsM9qf2zJ+Bh56U3UQNKbaFkbENbCG7yLtGPTxRkh7Zq3xPGLHCWRTIIhZlp8nQw==}
+    cpu: [arm64]
+    os: [android]
+
   '@bruits/satteri-darwin-arm64@0.10.5':
     resolution: {integrity: sha512-27KTVl4TJkVahMy/ohyA7qd4938G5UNneFUz/PsScYfpIhj0IVAS23mpcJXdPF44sa6nva198lmV/cKIb2YPyA==}
     cpu: [arm64]
@@ -1261,6 +1266,11 @@ packages:
 
   '@bruits/satteri-darwin-arm64@0.11.7':
     resolution: {integrity: sha512-yllQOX1kVWrwqL7tamQlp4NP0loIb4KuadjuNrAe4JEOerHpgYISPRDb8DqLipgvP7Ks4e87LydZpdakMR1rhQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@bruits/satteri-darwin-arm64@0.12.0':
+    resolution: {integrity: sha512-vjRYh6vqnrq90JB05v04sk4+MIW4GsS3a/hoahlO1H1cYdTq80E1bBnv0UprBe7THEEMw5RMUwaPqScf4amSPw==}
     cpu: [arm64]
     os: [darwin]
 
@@ -1274,8 +1284,18 @@ packages:
     cpu: [x64]
     os: [darwin]
 
+  '@bruits/satteri-darwin-x64@0.12.0':
+    resolution: {integrity: sha512-iQ6rZhgGNvA/z0eNfd0Zp9btKxx8g28dbaACKbiMNlCXZVX7a5ZGR+eVsfL/y38HgN/lwXO+ZCUxOkS2ocT6IA==}
+    cpu: [x64]
+    os: [darwin]
+
   '@bruits/satteri-freebsd-x64@0.11.7':
     resolution: {integrity: sha512-EFlqw+RDRo3wYdy1ZSR/dNYhfWjuZL86PYwRcpLWWEZskjfpNnhIdxS13Xw2QJE1hSjTGVq4aZaVvlUjoj8p5A==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@bruits/satteri-freebsd-x64@0.12.0':
+    resolution: {integrity: sha512-AXjJUhh3Ez2a10KZAC9KV6qn1oAystJO3jISZiEsYgMaUoa2/ZZSbLClKpO7qwpqnE8xmKBAn1yrquDmMuXjzA==}
     cpu: [x64]
     os: [freebsd]
 
@@ -1287,6 +1307,12 @@ packages:
 
   '@bruits/satteri-linux-arm64-gnu@0.11.7':
     resolution: {integrity: sha512-aeH365GHaqv01wRSiHaGUlpL28U8e9UnV9LxjIF6BOyTj71/M5bop4HKomcis4VxFZjd68fDqNyU22yFkF/h7A==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@bruits/satteri-linux-arm64-gnu@0.12.0':
+    resolution: {integrity: sha512-1bbxVaGQQ5WQU1XE8r4rJeI6KzficJa7ceUFZffbrM3QiuouY2haehkqzi0Z16ALkEdkUQ7d6zqWTlubVbi2Yg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -1303,6 +1329,12 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@bruits/satteri-linux-arm64-musl@0.12.0':
+    resolution: {integrity: sha512-E7UKTuwy0/Dg78x/LnTraQO1RvJ1YTO18hyt2o9fSo18beuGGuKsT9wTpYk8wkAjgtXU3M/L8y42zncMK6IIYA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   '@bruits/satteri-linux-x64-gnu@0.10.5':
     resolution: {integrity: sha512-FVaLoPT1fBgGl0J+AYebyyXJYBachGl8Oyyrf1lye4RTqCB4S0Gwkj1uM9RJyThUOvx5VUmAT1CnNh1SFHA+kw==}
     cpu: [x64]
@@ -1315,6 +1347,12 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@bruits/satteri-linux-x64-gnu@0.12.0':
+    resolution: {integrity: sha512-huZBILf75L4RxxJy4F5/lSb4YxPbb/zOZCTdswjUfB3ByNJyUad1fM7vit0ve89NRvwUSTICLtkZ6B5d441ZWg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
   '@bruits/satteri-linux-x64-musl@0.10.5':
     resolution: {integrity: sha512-EHpVAx2bqW3GINHTKkljtxVfQmVDGWIuwOYOP5YghTj+0PkBa2o8oKPRtQ9Kbsr1Fye8jtUcDjhwj2jMNugZKg==}
     cpu: [x64]
@@ -1323,6 +1361,12 @@ packages:
 
   '@bruits/satteri-linux-x64-musl@0.11.7':
     resolution: {integrity: sha512-zqzSpQLA6V3J/TO2Vjuc1VRQPIQQdoSYmzKKFL+3GwGlbXiFQP2ZUDSLw9xlm0tTKXkCM9ANr4jMiDASZ+JGUw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@bruits/satteri-linux-x64-musl@0.12.0':
+    resolution: {integrity: sha512-EdzNtru7m/QkAMwkvyMID0BIG0i3EfmyqYcAgHnWiigLKtELoDpdXpf2M+R7eU6hcKAEaXKKL/nGHWXPPguSkA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
@@ -1347,6 +1391,11 @@ packages:
     cpu: [arm64]
     os: [win32]
 
+  '@bruits/satteri-win32-arm64-msvc@0.12.0':
+    resolution: {integrity: sha512-AGMtH8g1ZbMdNNNYp98imovSuQSsd2Hy3aCBPhDhfG3tW3nzPyfI/TLxYg8IyVUV/2Q7gFjTxtLjt6hZQR/aCQ==}
+    cpu: [arm64]
+    os: [win32]
+
   '@bruits/satteri-win32-x64-msvc@0.10.5':
     resolution: {integrity: sha512-C3IfPvfvMXmlzBxaMPKFS1XiuV9pu2mC7YqkPk7PSvTgPZ8gbdASIpHpztDLvTTQjqZ0z1Ol8tK5X+V6XXC0wQ==}
     cpu: [x64]
@@ -1354,6 +1403,11 @@ packages:
 
   '@bruits/satteri-win32-x64-msvc@0.11.7':
     resolution: {integrity: sha512-OIyBFJ35uMu5CH5RWnIR3bKsZwScKZ7vXmhCohZ+qonT1SkxmHCEf4H8YRWThRL2EXdVDjkjhfOsaiA4O24Vvw==}
+    cpu: [x64]
+    os: [win32]
+
+  '@bruits/satteri-win32-x64-msvc@0.12.0':
+    resolution: {integrity: sha512-bZfZLFtCNReJp28Uv7TrbGenQdWQD9HhDcn1dfx/88BINbjo1jXivlbOT8/ala8NKDi7hxr3rntIuKIknEP4cg==}
     cpu: [x64]
     os: [win32]
 
@@ -2065,58 +2119,58 @@ packages:
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
 
-  '@mermanjs/node-darwin-arm64@0.11.0':
-    resolution: {integrity: sha512-XNB/y0Rs+zmxXtndAIFbjhV2TbuX82nhXDkucUcumt/UPAB4vmUMIzM4G+ngYNkuVfqT3UZx9FJX/o//HKjebw==}
+  '@mermanjs/node-darwin-arm64@0.13.1':
+    resolution: {integrity: sha512-gyMtPr6Tm2NWaVJT5NT5hhWIMbNfmFg+91mMbeDH4O9nscw9drla+nhmilEkl5CSbzFLUY51YEAQFXDPvXIQpg==}
     engines: {node: '>=22.0.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@mermanjs/node-darwin-x64@0.11.0':
-    resolution: {integrity: sha512-41B0xBkK2PjZNQ01nn28mvOWllLr07cHaiKzNdWESmf9zv3IYRwiEVSj1zvchCx3g1tLOxRuZrWwCXn2r04zDQ==}
+  '@mermanjs/node-darwin-x64@0.13.1':
+    resolution: {integrity: sha512-U6TZvUc+enE/5jDwQJJKpR+uQhqrlRHL0qr86PG0GVdKDjimh6bxrVDraoz5Kpo90KCeakus6D4zPRR4q5ou2g==}
     engines: {node: '>=22.0.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@mermanjs/node-linux-arm64-gnu@0.11.0':
-    resolution: {integrity: sha512-Yy5864y5t3EB+mcB++6JluPxBNiAwUX43ZDa3jdzJzXCH/UHr4qxzUlQZIFmD7n03SeJnd2i5LE3ReVNHePslg==}
+  '@mermanjs/node-linux-arm64-gnu@0.13.1':
+    resolution: {integrity: sha512-K+HgO1WT+1jQXe64k7I/e/BmZ24FOgYwWNAVYOp7WJuzcQMKTBp/bQrYTqrjSkEf+P5r+gn34rJsLCOVXiydjg==}
     engines: {node: '>=22.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@mermanjs/node-linux-arm64-musl@0.11.0':
-    resolution: {integrity: sha512-17xYjIwhUrX96618IOkokL83gE+rehdbYU7Q2un9g8mknDJNZTo63Hp30gWBSegqoQUVKJ0z8lkSh/Kwil/smw==}
+  '@mermanjs/node-linux-arm64-musl@0.13.1':
+    resolution: {integrity: sha512-WnZ/gnO/HqyWCAFl26raxZGnAolRvtM/5VQTn7BRX6trb0bFPUHJ6r/m0PVCUkGlUXuMN6o4OZcYh/vx9q5ulQ==}
     engines: {node: '>=22.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@mermanjs/node-linux-x64-gnu@0.11.0':
-    resolution: {integrity: sha512-z57Fr38njiXvfyPOO+IJf109aeZUxP5498D+fQW4iYIX7HhpqZVTyZv2Zy+VgGzpfT9Hxs5/au7RJ0kJJB8T2A==}
+  '@mermanjs/node-linux-x64-gnu@0.13.1':
+    resolution: {integrity: sha512-uele4c04d9i7xbKqCttsHo/r0S9Fj3qorDEdguifVnpI3NkexfBEKHtpg9XPkdGZY1vsez05dSI/eS8/NxkxWg==}
     engines: {node: '>=22.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@mermanjs/node-linux-x64-musl@0.11.0':
-    resolution: {integrity: sha512-O0HcJVEvE+GXu+gd8PYV2/J5UdI/tCQSGRpNg5bvXq8km1yq/rne8Qkbb5kSVPV6WdRdpWvWP/uGJYoIV7S7EA==}
+  '@mermanjs/node-linux-x64-musl@0.13.1':
+    resolution: {integrity: sha512-u2Z78R3nsz5ulWkEN9005qgniMcN0mkCa3sjawt04tPiAjQtwg2QQNo0ddH6bjadfcumkrAQWQhWV5vNObZ5ZA==}
     engines: {node: '>=22.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@mermanjs/node-win32-x64-msvc@0.11.0':
-    resolution: {integrity: sha512-A515+VQIf39/4ZjpMwF3OpaYO+Fg6R+Jyyq92It0bU3iv37y/Dtdzj+yalrdLTCdQjQRYRLxokQ8FG97WYw2bg==}
+  '@mermanjs/node-win32-x64-msvc@0.13.1':
+    resolution: {integrity: sha512-JNi56V5FwXdp1nYMo3gtlfSKbcgCL5NE2lZM//Iz8Q3PRs9q8/NKqO0fEJT2nHK9/x5iYDhA8470G0IiUDxFAg==}
     engines: {node: '>=22.0.0'}
     cpu: [x64]
     os: [win32]
 
-  '@mermanjs/node@0.11.0':
-    resolution: {integrity: sha512-k95lT1huQh+7VCSXTG5zfmRo3i87bdnzWhh/VetX9ns1fCpivbMP2sANgLc4n+3BXDYLXZ8cIVwKmKThYHN9fg==}
+  '@mermanjs/node@0.13.1':
+    resolution: {integrity: sha512-QA+keSQpaTHP6I4WN7GxSAtyObksqVmHJWd7rnr6k3UlCCoz0EGuZsRTpyQUK6GuO9RPv5vGruJ4NCmrotziaw==}
     engines: {node: '>=22.0.0'}
 
-  '@mermanjs/web@0.11.0':
-    resolution: {integrity: sha512-aZRrRuaR2ISGZ95bXddL9ZUNwXbkMQc4fR9DsBEd+PjmfVGZol1YQUz1WStBLPFcES1xF82FaDLI+QiNLBdibQ==}
+  '@mermanjs/web@0.13.1':
+    resolution: {integrity: sha512-jHaXmvMsLnjgA5dhG+6Dgz3ffJEDc2KPAzJLCST05dIhNg8kqiOLz7tSlV3Rhx6DQNmx4pp31sHYRcufVZJOyQ==}
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -3971,8 +4025,8 @@ packages:
   http-cache-semantics@4.3.0:
     resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
 
-  i18next@27.2.17:
-    resolution: {integrity: sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==}
+  i18next@27.2.16:
+    resolution: {integrity: sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw==}
     engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
@@ -5428,6 +5482,14 @@ packages:
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
 
+  satteri@0.12.0:
+    resolution: {integrity: sha512-Uo44RKjeCbmEPhk9oGCFv9+jTF/Jpo34BYClZmCrfZuA9Tlu+Xk8Z6GmCZRP4VTMp83YMDgalA8K8eH2+GkuGQ==}
+    peerDependencies:
+      '@bruits/satteri-wasm32-wasip1': 0.12.0
+    peerDependenciesMeta:
+      '@bruits/satteri-wasm32-wasip1':
+        optional: true
+
   sax@1.4.4:
     resolution: {integrity: sha512-1n3r/tGXO6b6VXMdFT54SHzT9ytu9yr7TaELowdYpMqY/Ao7EnlQGmAQ1+RatX7Tkkdm6hONI2owqNx2aZj5Sw==}
     engines: {node: '>=11.0.0'}
@@ -6509,6 +6571,15 @@ snapshots:
     optionalDependencies:
       '@astrojs/markdown-remark': 7.4.0(supports-color@10.2.2)
 
+  '@astrojs/mdx@8.2.1(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@astrojs/markdown-satteri@0.5.1)(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@astrojs/internal-helpers': 0.14.1
+      '@astrojs/markdown-satteri': 0.5.1
+      astro: 7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      es-module-lexer: 3.0.6
+    optionalDependencies:
+      '@astrojs/markdown-remark': 7.4.0(supports-color@10.2.2)
+
   '@astrojs/prism@4.1.2':
     dependencies:
       prismjs: 1.30.0
@@ -6545,7 +6616,7 @@ snapshots:
       hast-util-to-html: 9.0.7
       hast-util-to-string: 3.0.1
       hastscript: 9.0.3
-      i18next: 27.2.17(typescript@6.0.3)
+      i18next: 27.2.16(typescript@6.0.3)
       klona: 2.0.6
       magic-string: 1.5.3
       mdast-util-directive: 3.2.1(supports-color@10.2.2)
@@ -7419,10 +7490,16 @@ snapshots:
   '@bruits/satteri-android-arm64@0.11.7':
     optional: true
 
+  '@bruits/satteri-android-arm64@0.12.0':
+    optional: true
+
   '@bruits/satteri-darwin-arm64@0.10.5':
     optional: true
 
   '@bruits/satteri-darwin-arm64@0.11.7':
+    optional: true
+
+  '@bruits/satteri-darwin-arm64@0.12.0':
     optional: true
 
   '@bruits/satteri-darwin-x64@0.10.5':
@@ -7431,7 +7508,13 @@ snapshots:
   '@bruits/satteri-darwin-x64@0.11.7':
     optional: true
 
+  '@bruits/satteri-darwin-x64@0.12.0':
+    optional: true
+
   '@bruits/satteri-freebsd-x64@0.11.7':
+    optional: true
+
+  '@bruits/satteri-freebsd-x64@0.12.0':
     optional: true
 
   '@bruits/satteri-linux-arm64-gnu@0.10.5':
@@ -7440,10 +7523,16 @@ snapshots:
   '@bruits/satteri-linux-arm64-gnu@0.11.7':
     optional: true
 
+  '@bruits/satteri-linux-arm64-gnu@0.12.0':
+    optional: true
+
   '@bruits/satteri-linux-arm64-musl@0.10.5':
     optional: true
 
   '@bruits/satteri-linux-arm64-musl@0.11.7':
+    optional: true
+
+  '@bruits/satteri-linux-arm64-musl@0.12.0':
     optional: true
 
   '@bruits/satteri-linux-x64-gnu@0.10.5':
@@ -7452,10 +7541,16 @@ snapshots:
   '@bruits/satteri-linux-x64-gnu@0.11.7':
     optional: true
 
+  '@bruits/satteri-linux-x64-gnu@0.12.0':
+    optional: true
+
   '@bruits/satteri-linux-x64-musl@0.10.5':
     optional: true
 
   '@bruits/satteri-linux-x64-musl@0.11.7':
+    optional: true
+
+  '@bruits/satteri-linux-x64-musl@0.12.0':
     optional: true
 
   '@bruits/satteri-wasm32-wasi@0.10.5':
@@ -7478,10 +7573,16 @@ snapshots:
   '@bruits/satteri-win32-arm64-msvc@0.11.7':
     optional: true
 
+  '@bruits/satteri-win32-arm64-msvc@0.12.0':
+    optional: true
+
   '@bruits/satteri-win32-x64-msvc@0.10.5':
     optional: true
 
   '@bruits/satteri-win32-x64-msvc@0.11.7':
+    optional: true
+
+  '@bruits/satteri-win32-x64-msvc@0.12.0':
     optional: true
 
   '@capsizecss/unpack@4.0.1':
@@ -8083,38 +8184,38 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mermanjs/node-darwin-arm64@0.11.0':
+  '@mermanjs/node-darwin-arm64@0.13.1':
     optional: true
 
-  '@mermanjs/node-darwin-x64@0.11.0':
+  '@mermanjs/node-darwin-x64@0.13.1':
     optional: true
 
-  '@mermanjs/node-linux-arm64-gnu@0.11.0':
+  '@mermanjs/node-linux-arm64-gnu@0.13.1':
     optional: true
 
-  '@mermanjs/node-linux-arm64-musl@0.11.0':
+  '@mermanjs/node-linux-arm64-musl@0.13.1':
     optional: true
 
-  '@mermanjs/node-linux-x64-gnu@0.11.0':
+  '@mermanjs/node-linux-x64-gnu@0.13.1':
     optional: true
 
-  '@mermanjs/node-linux-x64-musl@0.11.0':
+  '@mermanjs/node-linux-x64-musl@0.13.1':
     optional: true
 
-  '@mermanjs/node-win32-x64-msvc@0.11.0':
+  '@mermanjs/node-win32-x64-msvc@0.13.1':
     optional: true
 
-  '@mermanjs/node@0.11.0':
+  '@mermanjs/node@0.13.1':
     optionalDependencies:
-      '@mermanjs/node-darwin-arm64': 0.11.0
-      '@mermanjs/node-darwin-x64': 0.11.0
-      '@mermanjs/node-linux-arm64-gnu': 0.11.0
-      '@mermanjs/node-linux-arm64-musl': 0.11.0
-      '@mermanjs/node-linux-x64-gnu': 0.11.0
-      '@mermanjs/node-linux-x64-musl': 0.11.0
-      '@mermanjs/node-win32-x64-msvc': 0.11.0
+      '@mermanjs/node-darwin-arm64': 0.13.1
+      '@mermanjs/node-darwin-x64': 0.13.1
+      '@mermanjs/node-linux-arm64-gnu': 0.13.1
+      '@mermanjs/node-linux-arm64-musl': 0.13.1
+      '@mermanjs/node-linux-x64-gnu': 0.13.1
+      '@mermanjs/node-linux-x64-musl': 0.13.1
+      '@mermanjs/node-win32-x64-msvc': 0.13.1
 
-  '@mermanjs/web@0.11.0': {}
+  '@mermanjs/web@0.13.1': {}
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:
@@ -10184,7 +10285,7 @@ snapshots:
 
   http-cache-semantics@4.3.0: {}
 
-  i18next@27.2.17(typescript@6.0.3):
+  i18next@27.2.16(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
 
@@ -11746,7 +11847,7 @@ snapshots:
       hastscript: 9.0.3
       unist-util-visit: 5.2.0
 
-  rehype-code-group@2.0.1(satteri@0.11.7):
+  rehype-code-group@2.0.1(satteri@0.12.0):
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -11755,7 +11856,7 @@ snapshots:
       unified: 11.0.5
       unist-util-visit: 5.2.0
     optionalDependencies:
-      satteri: 0.11.7
+      satteri: 0.12.0
 
   rehype-components@0.3.0:
     dependencies:
@@ -12101,6 +12202,24 @@ snapshots:
       '@bruits/satteri-wasm32-wasi': 0.11.7
       '@bruits/satteri-win32-arm64-msvc': 0.11.7
       '@bruits/satteri-win32-x64-msvc': 0.11.7
+
+  satteri@0.12.0:
+    dependencies:
+      '@types/estree-jsx': 1.0.5
+      '@types/hast': 3.0.5
+      '@types/mdast': 4.0.4
+      '@types/unist': 3.0.3
+    optionalDependencies:
+      '@bruits/satteri-android-arm64': 0.12.0
+      '@bruits/satteri-darwin-arm64': 0.12.0
+      '@bruits/satteri-darwin-x64': 0.12.0
+      '@bruits/satteri-freebsd-x64': 0.12.0
+      '@bruits/satteri-linux-arm64-gnu': 0.12.0
+      '@bruits/satteri-linux-arm64-musl': 0.12.0
+      '@bruits/satteri-linux-x64-gnu': 0.12.0
+      '@bruits/satteri-linux-x64-musl': 0.12.0
+      '@bruits/satteri-win32-arm64-msvc': 0.12.0
+      '@bruits/satteri-win32-x64-msvc': 0.12.0
 
   sax@1.4.4: {}
 
