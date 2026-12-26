@@ -2,7 +2,6 @@
 import Comment from "@/components/comment/index.astro";
 import { commentConfig, dynamicConfig } from "@/config";
 import Layout from "@/layouts/Layout.astro";
-import { url } from "@/utils/url-utils";
 import "@/styles/pages/dynamic-comments.css";
 
 // 评论未启用时本页没有意义。注意重定向目标是站点根路径而不是 /404/
@@ -12,7 +11,7 @@ if (
 	!commentConfig.type ||
 	commentConfig.type === "none"
 ) {
-	return Astro.redirect(url("/"));
+	return Astro.redirect("/");
 }
 ---
 
@@ -44,6 +43,5 @@ if (
 		);
 	};
 	new ResizeObserver(reportHeight).observe(document.body);
-	window.addEventListener("load", reportHeight);
+window.addEventListener("load", reportHeight);
 </script>
-

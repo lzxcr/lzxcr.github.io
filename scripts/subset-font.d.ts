@@ -5,8 +5,7 @@
 declare module "subset-font" {
 	/** 可变字体单个轴的实例化配置：固定为某个值，或收窄取值范围 */
 	type VariationAxis =
-		| number
-		| { min?: number; max?: number; default?: number };
+		number | { min?: number; max?: number; default?: number };
 
 	interface SubsetFontOptions {
 		/** 输出格式，缺省时沿用原字体的格式 */

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.10/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -9,6 +9,8 @@
     "ignoreUnknown": false,
     "includes": [
       "**",
+      "!**/*.md",
+      "!**/*.mdx",
       "!**/src/**/*.css",
       "!**/src/public/**/*",
       "!**/dist/**/*",
@@ -46,6 +48,15 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.md", "**/*.mdx"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
+      }
+    },
     {
       "includes": ["**/*.svelte", "**/*.astro", "**/*.vue"],
       "linter": {

@@ -251,8 +251,7 @@ export async function GET({
 					display: "flex",
 					flexDirection: "column",
 					backgroundColor: backgroundColor,
-					fontFamily:
-						'"Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+					fontFamily: OG_FONT_FAMILY,
 					padding: "60px",
 				},
 				children: [

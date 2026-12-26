@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5** for interactive components. It's a fork of [Fuwari](https://github.com/saicaca/fuwari) extended with extensive features. Primary language is Chinese (Simplified) with i18n for en, zh_TW, ja, ko, ru.
+Jacobi Lie's Blog is a personal blog and math writing site built on **Astro 7** with **Svelte 5**, using the Firefly theme (a fork of [Fuwari](https://github.com/saicaca/fuwari)). Primary language is Chinese (Simplified) with i18n for en, zh_TW, ja, ko, ru, es. Only the home, archive, and about pages are enabled by default; other feature pages are toggled in `src/config/siteConfig.ts`.
 
 ## Commands
 
@@ -14,9 +14,9 @@ Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5
 | `pnpm build` | Production build (GitHub card data → LQIPs → Astro build → font subsetting → inline-script minify → Pagefind indexing) |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
-| `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
-| `pnpm lint` | Biome lint + auto-fix |
-| `pnpm format` | Biome format |
+| `pnpm type-check` | `astro sync && tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
+| `pnpm lint` | Biome lint + auto-fix on `src` and `scripts` |
+| `pnpm format` | Biome format on `src` and `scripts` |
 | `pnpm new-post <filename>` | Scaffold a new blog post |
 | `pnpm new-dynamic` (`new-d`) | Scaffold a new dynamic (microblog) entry |
 | `pnpm lqips` | Regenerate LQIP data into `src/constants/lqips.json` |
@@ -35,7 +35,7 @@ Package manager is **pnpm** (enforced). Node.js >= 22 required.
 
 All features are toggled/configured via TypeScript files in `src/config/`, exported through the barrel at `src/config/index.ts`. Key configs:
 
-- `siteConfig.ts` — core site settings, theme, pagination
+- `siteConfig.ts` — core site settings, theme, navbar, page flags, pagination
 - `sidebarConfig.ts` — sidebar layout (left/right/both, widget ordering)
 - `commentConfig.ts`, `analyticsConfig.ts`, `fontConfig.ts`, etc.
 
@@ -50,24 +50,25 @@ Scroll-linked work in `src/utils/` is rAF-throttled and must stay cheap on mobil
 
 - `fullscreen-wallpaper-utils.ts` — fullscreen-mode title fade + blur ramp. The blur value `--fullscreen-blur` is **quantized to 2px steps** (skips writes when unchanged) and the max blur (`--overlay-blur`) is **cached** (read once; refreshed by a MutationObserver on `#wallpaper-wrapper` style). Avoid per-frame `getComputedStyle` or continuous full-screen `filter: blur()` writes — each change re-rasterizes the whole viewport on mobile.
 - `grid-layout-utils.ts` — `updateSidebarStickySpacing()` is the per-scroll path and **must not read layout** (`offsetHeight` etc.). The sidebar top-container visibility (`hasVisibleTop`) is cached by `refreshSidebarStickyState()`, which runs on init/navigation only.
-- Fullscreen blur ramp can be disabled per device via `backgroundWallpaper.fullscreen.blurRamp.enable.{desktop,mobile}` — when off, fullscreen mode has no blur on that device (home + other pages) and the settings-panel blur slider is hidden. Documented in `Firefly-Docs/` (zh/en).
+- Fullscreen blur ramp can be disabled per device via `backgroundWallpaper.fullscreen.blurRamp.enable.{desktop,mobile}` — when off, fullscreen mode has no blur on that device (home + other pages) and the settings-panel blur slider is hidden.
 
 ### Content Collections
 
 Defined in `src/content.config.ts`:
 - `posts` — blog posts (`.md`/`.mdx`) with frontmatter: title, published, tags, category, draft, pinned, password, comment, etc.
-- `spec` — special pages (about, guestbook)
-- `dynamic` — microblog entries (`.md`) with frontmatter: published, pinned, location
+- `spec` — special pages (about, guestbook, friends)
+- `dynamic` — microblog entries (`.md`) with frontmatter: published, pinned, location (feature disabled by default)
+- `projects` — project entries (feature disabled by default)
 
 ### Key Directories
 
 - `src/components/` — organized by domain: `analytics/`, `comment/`, `common/`, `controls/`, `features/`, `layout/`, `misc/`, `pages/`, `widget/`
-- `src/plugins/` — 19 custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, GitHub cards, reading time, wiki links, etc.)
+- `src/plugins/` — 20 custom remark/rehype plugins (Mermaid, PlantUML, KaTeX, GitHub cards, reading time, wiki links, etc.)
 - `src/i18n/` — translation keys in `i18nKey.ts`, language files in `languages/*.ts`, lookup via `translation.ts`
 - `src/utils/` — content sorting, crypto (encrypted posts), date formatting, image processing/LQIP, TOC generation
 - `src/pages/` — Astro file-based routing for always-on routes
 - `src/feature-pages/` — toggleable feature routes (friends, guestbook, sponsor, dynamic, gallery, projects, booknav). Not auto-registered: the `featurePages` integration in `astro.config.mjs` injects each one only when the matching `siteConfig.pages.*` flag is true, so a disabled feature emits no page and no redirect stub
-- `scripts/` — build-time utilities (`generate-lqips.ts`, `subset-fonts.ts`, `new-post.js`, `new-dynamic.js`)
+- `scripts/` — build-time utilities (`generate-github-card-data.ts`, `generate-lqips.ts`, `subset-fonts.ts`, `minify-inline-scripts.ts`, `run-pagefind.ts`, `new-post.js`, `new-dynamic.js`)
 
 ### Path Aliases (tsconfig.json)
 
@@ -77,7 +78,7 @@ Defined in `src/content.config.ts`:
 
 - **Biome** enforces: tab indentation, double quotes, recommended lint rules
 - Relaxed rules for `.svelte`/`.astro`/`.vue` files (`useConst`, `useImportType`, `noUnusedVariables`, `noUnusedImports` off)
-- `pnpm lint`/`pnpm format` only target `./src` — `scripts/` is type-checked (tsconfig `include`) but not linted, and currently has pre-existing Biome findings
+- `pnpm lint`/`pnpm format` target both `./src` and `./scripts`
 - `scripts/subset-font.d.ts` is a hand-written ambient declaration for the untyped `subset-font` package
 - Commit convention: **Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.)
 
@@ -93,7 +94,7 @@ LQIP data is generated into `src/constants/lqips.json` and committed — regener
 
 ## Deployment
 
-- **Vercel** (default, `vercel.json`)
-- **Cloudflare Workers** (`wrangler.jsonc`, set `CF_WORKERS` env var)
+- **GitHub Pages** (default: `.github/workflows/deploy.yml` on pushes to `main`)
+- **CI**: `.github/workflows/build.yml` checks and builds pull requests
+- **Vercel** config in `vercel.json`; **Cloudflare Workers** config in `wrangler.jsonc`
 - Static output to `dist/`
-

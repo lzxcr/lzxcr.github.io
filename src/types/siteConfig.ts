@@ -10,9 +10,7 @@ import type {
 import type { ImmersiveReadingConfig } from "./immersiveReadingConfig";
 
 export type LIGHT_DARK_MODE =
-	| typeof LIGHT_MODE
-	| typeof DARK_MODE
-	| typeof SYSTEM_MODE;
+	typeof LIGHT_MODE | typeof DARK_MODE | typeof SYSTEM_MODE;
 
 export type WALLPAPER_MODE =
 	| typeof WALLPAPER_BANNER
@@ -35,7 +33,7 @@ export type SiteConfig = {
 	description?: string; // 网站描述，用于生成 <meta name="description">
 	keywords?: string[]; // 站点关键词，用于生成 <meta name="keywords">
 
-	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko";
+	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko" | "es";
 
 	themeColor: {
 		hue: number;
